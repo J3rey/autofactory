@@ -30,12 +30,15 @@ An agentic software factory for Claude Code. One `foreman` skill routes every jo
 - `swarm`: fans out parallel workers and returns one report.
 - `interrogate`: adversaries try to break a change, and only findings proven by a run survive.
 - `no-comments`: checks the comments a branch adds or changes, deletes the ones that repeat the code, and challenges the ones that excuse a shortcut. Foreman runs it on big changes.
+- `blast-radius`: finds what a change could break somewhere else and proves the one fact it's safe because of. Foreman runs it on every code change before landing.
 - `tdd`: red-green test-first for bugs and features with a cheap test target.
 - `benchmark-checklist`: vets a performance number before you report it.
 - `show-me-your-work`: keeps a reviewable decision log for long or unattended runs.
 - `figure-it-out`: designs a bespoke playbook when no recipe fits.
 - `unslop`: cuts AI tells from writing.
 - `bro`: restates the last message in plain words.
+- `ketchup`: catches you up on what changed since your last message and lists every decision waiting on you.
+- `in-your-own-words`: plays back your goal and the problem as Claude understands them.
 
 **Recipes** (`skills/foreman/playbooks/`). Feature, Bug fix, Refactoring, Perf issue, Hillclimb, Investigation, User report, Runtime forensics, Trace forensics, Prototype, Visual parity, Eval, Authoring a skill, Opening a PR, Autonomous run, Merge batch, Multi-phase plan, Session pickup, Pause safely, Worktree cleanup.
 
@@ -47,6 +50,6 @@ An agentic software factory for Claude Code. One `foreman` skill routes every jo
 
 ## Credit
 
-Built on [pstack](https://github.com/backnotprop/pstack) by Lauren Tan (poteto), mirrored from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack). Copied at upstream commit `25abb38559ddbabec563646224d09eff9a250eca` (2026-11-01), then trimmed to what foreman uses and rewritten for Claude Code. Synced by hand through upstream commit `bf0c7cd` (2026-11-26): shorter skill texts and the worker rules, adapted so the owner still makes decisions; upstream's Opus-first routing was not taken. `no-comments` and its `comment-sicko` agent were cut in the first trim and brought back rewritten: they judge only new or changed comments, and a reason the code can't show may stay. To pull later upstream changes, diff against a newer upstream commit by hand. MIT licensed; see `LICENSE`.
+Built on [pstack](https://github.com/backnotprop/pstack) by Lauren Tan (poteto), mirrored from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack). Copied at upstream commit `25abb38559ddbabec563646224d09eff9a250eca` (2026-11-01), then trimmed to what foreman uses and rewritten for Claude Code. Synced by hand through upstream commit `bf0c7cd` (2026-11-26): shorter skill texts and the worker rules, adapted so the owner still makes decisions; upstream's Opus-first routing was not taken. `no-comments` and its `comment-sicko` agent were cut in the first trim and brought back rewritten: they judge only new or changed comments, and a reason the code can't show may stay. `blast-radius`, `ketchup` and `in-your-own-words` were added from commit `aa9d1df` (2026-12-04) and adapted. The rest was not synced to that commit. To pull later upstream changes, diff against a newer upstream commit by hand. MIT licensed; see `LICENSE`.
 
 The `shape` skill and foreman's task loop are adapted from the brainstorming and subagent-driven-development skills in [superpowers](https://github.com/obra/superpowers) by Jesse Vincent. MIT licensed, Copyright (c) 2025 Jesse Vincent; the notice ships in `skills/shape/LICENSE` and `skills/foreman/references/task-loop/LICENSE`.

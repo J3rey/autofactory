@@ -30,6 +30,7 @@ Remaining triggers:
 - Code crossing a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Any prose surface, your reply to the user included, and docs, RFCs, readmes, PR descriptions, and commit messages → the **unslop** skill. Write the reply per **Writing the reply**.
 - A big change is built (per the project's Sizing) → the **no-comments** skill on the diff, once, before verifying. Small changes get only the self-check below.
+- Code about to land → the **blast-radius** skill on the diff, once, after verifying and before sizing or landing. The owner never has to ask for it. The code recipes carry it as a step, so this covers every other path that lands code.
 - Before commit → reread the diff and cut slop yourself: restated comments, speculative guards, wrappers with one caller, and leftover debugging.
 - Shipping UI / IDE / CLI → drive the real surface: Playwright or a CDP browser for web and Electron, tmux or a PTY for CLIs and TUIs. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 2 exception. When you start a dev server, pick a free port (check with `lsof -ti :<port>`) and never assume the default, since other runs may hold it.
 - Running a benchmark, measuring perf yourself, or reporting a speedup or regression you measured → the **benchmark-checklist** skill before you report or act on the number.

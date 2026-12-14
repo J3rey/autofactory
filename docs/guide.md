@@ -121,7 +121,9 @@ flowchart TD
     L -- "No" --> N{"More tasks?"}
     N -- "Yes" --> I
     N -- "No" --> O["Prove it works on the real thing<br/>(built from a mock: image-diff every screen against it)"]
-    O --> Q{"Big change?<br/>(per your project's Sizing)"}
+    O --> BR["Blast radius: what could this<br/>break somewhere else?"]
+    BR -- "Real risk found" --> I
+    BR -- "Clear" --> Q{"Big change?<br/>(per your project's Sizing)"}
     Q -- "Yes" --> R["Code review + break-it check"]
     Q -- "No" --> S
     R --> S["Land it<br/>(your project's land step, or open a PR)"]
@@ -163,9 +165,11 @@ flowchart TD
   - `arena` tries a task several ways and keeps the best parts.
   - `interrogate` tries to break a change, and keeps only findings it can prove.
   - `no-comments` checks the comments a change adds or edits. It deletes the ones that only repeat the code, and challenges the ones that excuse a shortcut. Foreman runs it by itself on big changes.
+  - `blast-radius` finds what a change could break somewhere else, and proves the one fact that makes it safe. Foreman runs it by itself on every code change before landing. Changes to only wording, styling, docs or tests skip it.
   - `show-me-your-work` keeps a log of decisions for long or unattended runs.
   - `figure-it-out` designs a custom recipe when none fits.
   - `unslop` cuts robotic phrasing from writing. `bro` restates the last message in plain words.
+  - `ketchup` tells you what changed since your last message and what is waiting on you. `in-your-own-words` plays back what Claude thinks you want. You run these two yourself.
 - **Project skills** are the ones your own project already has (for example a code review skill). If the project file names them, foreman uses them for that step instead of its own.
 - **Helper agents** are fresh Claude workers foreman hands single tasks to. Each one reads `skills/foreman/worker.md` first: stay inside the task's bar, never ask the owner directly, report choices back. Foreman reviews everything they produce.
 - **Principles** are 24 short engineering rules. Foreman reads one only when it applies it, and names it in the reply.
