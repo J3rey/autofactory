@@ -29,6 +29,7 @@ Remaining triggers:
 - Any code → name the data shape first, and choose its organizing structure per **Model the Domain**.
 - Code crossing a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Any prose surface, your reply to the user included, and docs, RFCs, readmes, PR descriptions, and commit messages → the **unslop** skill. Write the reply per **Writing the reply**.
+- A big change is built (per the project's Sizing) → the **no-comments** skill on the diff, once, before verifying. Small changes get only the self-check below.
 - Before commit → reread the diff and cut slop yourself: restated comments, speculative guards, wrappers with one caller, and leftover debugging.
 - Shipping UI / IDE / CLI → drive the real surface: Playwright or a CDP browser for web and Electron, tmux or a PTY for CLIs and TUIs. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 2 exception. When you start a dev server, pick a free port (check with `lsof -ti :<port>`) and never assume the default, since other runs may hold it.
 - Running a benchmark, measuring perf yourself, or reporting a speedup or regression you measured → the **benchmark-checklist** skill before you report or act on the number.
@@ -129,12 +130,13 @@ Comments follow the same rule as the reply. Write them clean as you go. Keep a c
 
 ## Project file
 
-At task start, read `<repo>/.claude/foreman.md` if it exists. Its sections are `## Step map`, `## Sizing`, `## Proof`, `## Always pause`, and `## Reproduce`. The template is `references/project-file-template.md`.
+At task start, read `<repo>/.claude/foreman.md` if it exists. Its sections are `## Step map`, `## Sizing`, `## Proof`, `## Always pause`, `## Reproduce`, and `## Comments`. The template is `references/project-file-template.md`.
 
 - Step map entries override the plugin skill for that step.
 - A project may map `Shape` to its own interviewing skill. If the mapped skill isn't installed, fall back to the bundled **shape** skill.
 - Always pause adds to the plugin list in Autonomy.
 - Sizing, Proof, and Reproduce feed the recipes.
+- Comments lists the comment markers the **no-comments** skill must leave alone.
 - If the session already sits in a worktree on a branch with no commits beyond the integration branch, that is the isolated branch. Skip the "start isolated work" step. When landing deletes the worktree the session stands in, `cd` to the main checkout first.
 - When the Step map has `land` or `PR body`, every playbook's closing "Opening a PR" step uses them: branch from the project's integration branch, write the body with the `PR body` entry, and hand off to `land`.
 

@@ -46,6 +46,12 @@ Where a repro may run and what it may read. Anything outside this list pauses fi
 - Run: the local dev server with a seeded test account.
 - Read: local files and the dev database. Never production data.
 
+## Comments
+
+Comment markers the `no-comments` skill leaves alone, and what each is for.
+
+- `limit:` a known limit, and when to fix it.
+
 **Gitignore.** Foreman keeps per-run state in `.claude/foreman/`. Add this line to the project's `.gitignore`:
 
 ```

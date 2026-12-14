@@ -162,6 +162,7 @@ flowchart TD
   - `swarm` runs several workers in parallel and gives back one report.
   - `arena` tries a task several ways and keeps the best parts.
   - `interrogate` tries to break a change, and keeps only findings it can prove.
+  - `no-comments` checks the comments a change adds or edits. It deletes the ones that only repeat the code, and challenges the ones that excuse a shortcut. Foreman runs it by itself on big changes.
   - `show-me-your-work` keeps a log of decisions for long or unattended runs.
   - `figure-it-out` designs a custom recipe when none fits.
   - `unslop` cuts robotic phrasing from writing. `bro` restates the last message in plain words.
@@ -224,13 +225,14 @@ For a large or odd job that fits no recipe, foreman uses `figure-it-out` to desi
 
 Foreman works without any setup. A project file makes it fit your project. It is one file at `<your project>/.claude/foreman.md`, and foreman reads it at the start of every job. Delete any section you do not need. The full template is `skills/foreman/references/project-file-template.md`.
 
-It has five sections:
+It has six sections:
 
 1. **Step map.** Which of your own skills does each step. An entry here replaces the plugin's own version of that step.
 2. **Sizing.** What counts as a big change. Big changes get a code review and a break-it check before landing.
 3. **Proof.** What counts as proof that a change works, by kind of change.
 4. **Always pause.** Extra things foreman must ask you about, added to the built-in list.
 5. **Reproduce.** Where foreman may run and read things while chasing a bug.
+6. **Comments.** Comment markers `no-comments` must leave alone.
 
 A short example for a fictional app called Acme:
 
