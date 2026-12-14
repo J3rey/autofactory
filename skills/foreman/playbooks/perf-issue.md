@@ -20,8 +20,9 @@ A run that spends real money pauses before starting (always-pause).
    Apply the **Sequence Work into Verifiable Units** principle, verifying each attempt before trying the next.
 4. Parse and compare the artifacts (JSON to sqlite, diff). "Inconclusive" or wrong-surface is not a pass. Flag it.
 5. Run the **blast-radius** skill on the diff: what could this break somewhere else, and is the one fact it's safe because of proven? A confirmed risk goes back to step 3, then measure again.
-6. Cite the measurement in the PR.
-7. Run **Opening a PR**.
+6. Check for a repeat per **Repeat mistakes**. If this run hit a mistake seen two or more separate times, build the check now, in its own commit. Otherwise log `skip: no repeat`.
+7. Cite the measurement in the PR.
+8. Run **Opening a PR**.
 
 For sustained improvement against a metric rather than a one-off fix, use the Hillclimb playbook (`playbooks/hillclimb.md`).
 

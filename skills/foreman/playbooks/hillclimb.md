@@ -19,6 +19,7 @@ Core discipline: one change, one measurement, keep or revert. Never stack untest
 6. Push past the first plateau. On a stall, several rejects in a row, pivot category, combine near-misses, re-read the source, or try something more radical before concluding the hill is climbed. Correctness and simplicity outrank the number. Revert a win that breaks behavior, and keep a simplification that holds the number (the **Laziness Protocol** principle).
 7. Stop when the predicate is met, or when the remaining ideas are marginal and not worth their cost. Don't relax the predicate to meet it, and don't quit while cheap untried hypotheses remain. If you are stuck, surface it instead of spinning.
 8. Run the **blast-radius** skill once over all the accepted commits together, not per iteration. A confirmed risk is fixed or its commit reverted, then measure again.
-9. Run **Opening a PR** with the accepted commits stacked in the order they landed.
+9. Check for a repeat per **Repeat mistakes**. If this run hit a mistake seen two or more separate times, build the check now, in its own commit. Otherwise log `skip: no repeat`.
+10. Run **Opening a PR** with the accepted commits stacked in the order they landed.
 
 **Reply:** the metric and target, baseline to final with the percent delta, iterations run (kept vs reverted), each accepted fix on one line, the `decision.tsv` path, and the best idea you would try next if pushed further.

@@ -125,17 +125,19 @@ flowchart TD
     BR -- "Real risk found" --> I
     BR -- "Clear" --> Q{"Big change?<br/>(per your project's Sizing)"}
     Q -- "Yes" --> R["Code review + break-it check"]
-    Q -- "No" --> S
-    R --> S["Land it<br/>(your project's land step, or open a PR)"]
+    Q -- "No" --> RM
+    R --> RM["Repeat mistake?<br/>Seen twice or more: build a check for it"]
+    RM --> S["Land it<br/>(your project's land step, or open a PR)"]
     S --> T["Report: set run to done"]
     P2 --> W["You answer"]
     W --> I
     X["Claude tries to stop mid-job"] -. "keep-going hook" .-> I
 ```
 
-Two things worth knowing about this picture.
+Three things worth knowing about this picture.
 
 - **The keep-going loop.** Claude normally stops at the end of every reply. During a run, a small helper (a "Stop hook") sends it back to its task list instead, so a long job does not die half way. It lets go when the run is paused, waiting on its own helper agents, or done, after 25 pushes in a row, or when the notes are 6 hours old.
+- **Repeat mistakes.** If a job hits a mistake that has been made two or more separate times, foreman builds an automatic check that stops it next time. It does this without asking, in its own commit, and tells you at the end. It asks first if the check needs a new dependency, a change to your push or CI gate, or an exception for old code.
 - **Pauses.** Any step can pause if it reaches an always-pause item from section 5. The picture shows the two most common ones. After your answer the run goes back to where it stopped.
 
 ## 7. The parts

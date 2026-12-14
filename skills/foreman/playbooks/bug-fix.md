@@ -14,7 +14,7 @@ Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspender
 8. Stage the commits so the failing repro lands before the fix in git history. See the **tdd** skill for the failing-test-first cadence when the bug has a cheap local test path. Skip it when the test would be expensive, integration-heavy, or unclear.
    This is the canonical **Sequence Work into Verifiable Units** principle, the failing test first and the fix on top.
 9. If the fix needs a schema change, write the migration file and code on the branch, then pause. After the yes, apply it per the project's rules, verify, re-prove, then continue. Never land code that depends on an unapplied migration.
-10. Land via the Step map `land` entry. Without a project file, run **Opening a PR**.
-11. Name the check that would have caught it (the **Encode Lessons in Structure** principle). Say what guard test or lint would have failed on this bug, and suggest it to the owner, naming the Step map `lesson` entry when there is one. Never run that entry yourself. It is the owner's call. If no check fits, log one line saying why via **show-me-your-work**.
+10. Check for a repeat per **Repeat mistakes**. If this bug's mistake was seen two or more separate times, build the check now, in its own commit. If it was seen once, name the check that would have caught it as a one-line suggestion in your reply.
+11. Land via the Step map `land` entry. Without a project file, run **Opening a PR**.
 
-**Reply:** what was broken, root cause, fix, how you verified, and the check you suggest (or why none fits). Paste failing-then-passing repro output verbatim.
+**Reply:** what was broken, root cause, fix, how you verified, and the check you built or suggest (or why none fits). Paste failing-then-passing repro output verbatim.

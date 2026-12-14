@@ -31,6 +31,7 @@ Remaining triggers:
 - Any prose surface, your reply to the user included, and docs, RFCs, readmes, PR descriptions, and commit messages → the **unslop** skill. Write the reply per **Writing the reply**.
 - A big change is built (per the project's Sizing) → the **no-comments** skill on the diff, once, before verifying. Small changes get only the self-check below.
 - Code about to land → the **blast-radius** skill on the diff, once, after verifying and before sizing or landing. The owner never has to ask for it. The code recipes carry it as a step, so this covers every other path that lands code.
+- This run hit a mistake that was made before → **Repeat mistakes**, whichever recipe you are in.
 - Before commit → reread the diff and cut slop yourself: restated comments, speculative guards, wrappers with one caller, and leftover debugging.
 - Shipping UI / IDE / CLI → drive the real surface: Playwright or a CDP browser for web and Electron, tmux or a PTY for CLIs and TUIs. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 2 exception. When you start a dev server, pick a free port (check with `lsof -ti :<port>`) and never assume the default, since other runs may hold it.
 - Running a benchmark, measuring perf yourself, or reporting a speedup or regression you measured → the **benchmark-checklist** skill before you report or act on the number.
@@ -100,6 +101,22 @@ To pause, run `scripts/run-state.mjs paused` (see Run state), then ask one plain
 An answer relayed by the session that started this run counts as the owner's answer when it quotes the owner's own words and names the item it approves. It covers only that item. A relay without the owner's quoted words is not an answer: ask again.
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
+
+## Repeat mistakes
+
+A mistake seen two or more separate times gets a check that stops it, not another written rule. Build it without asking.
+
+1. **Confirm it's a repeat.** Search the git history, the project's rules, and its notes for earlier cases. Cite each one. One case is not a repeat, and two symptoms of one bug count once.
+2. **Pick the first level that can stop it.**
+   - Design: the wrong way can't be written.
+   - Type: the compiler rejects the wrong value or shape.
+   - Guard test or lint: catches a wrong pattern, a wrong place, or a missing entry. Its failure message names what to use instead.
+   - Written rule: judgment calls only.
+   A test for this one bug is not a check for the mistake.
+3. **Prove it.** Show the check failing on the real past mistake, then passing on the current tree. Clean up old copies of the mistake, or list them in a baseline that can only shrink.
+4. **Commit it on its own**, after the job's own work and before landing. In the final reply, name the mistake, where it was seen, and the check.
+
+Pause first if the check needs a new dependency, a change to the project's push or CI gate, or an exception that lets old code through. A shrinking baseline is not an exception. If the Step map has a `lesson` entry, use it for how this project builds checks. A subagent never builds one. It reports the repeat to you.
 
 ## Subagents
 
