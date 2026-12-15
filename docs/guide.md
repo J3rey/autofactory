@@ -217,6 +217,7 @@ All recipes live in `skills/foreman/playbooks/`.
 |---|---|---|
 | Autonomous run | Drives one long task to a checkable finish line without stopping. | "Keep going until all tests pass." |
 | Merge batch | Lands a batch of finished PRs someone else wrote. Works out which depend on which, checks each, and lands the passing ones one at a time, in order. | "Merge these 12 PRs into dev." |
+| Release | Promotes the integration branch to production. A swarm verifies the exact commit by feature area, proven issues get fixed on the integration branch, then you say yes and it fast-forwards. | "Release dev to main." |
 | Multi-phase plan | Writes the plan for work that spans phases or several PRs. It does not build. | "Plan the move to the new payment provider." |
 
 For a large or odd job that fits no recipe, foreman uses `figure-it-out` to design a custom one.
