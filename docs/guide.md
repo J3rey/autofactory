@@ -176,6 +176,7 @@ flowchart TD
   - `figure-it-out` designs a custom recipe when none fits.
   - `unslop` cuts robotic phrasing from writing. `bro` restates the last message in plain words.
   - `ketchup` tells you what changed since your last message and what is waiting on you. `in-your-own-words` plays back what Claude thinks you want. You run these two yourself.
+  - `automate-me` reads your recent sessions, finds the corrections you keep repeating, and turns the ones you approve into a check, a project rule, or a change to your global `CLAUDE.md`. Repo changes land by PR, and a file outside git changes only on your yes. Run it yourself, for example after a weekly setup review.
 - **Project skills** are the ones your own project already has (for example a code review skill). If the project file names them, foreman uses them for that step instead of its own.
 - **Helper agents** are fresh Claude workers foreman hands single tasks to. Each one reads `skills/foreman/worker.md` first: stay inside the task's bar, never ask the owner directly, report choices back. Foreman reviews everything they produce.
 - **Principles** are 24 short engineering rules. Foreman reads one only when it applies it, and names it in the reply.
