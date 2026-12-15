@@ -52,10 +52,10 @@ Mining misses intent that has not come up yet. Ask one or two `AskUserQuestion` 
 | Finding | Target | Lands by |
 |---|---|---|
 | A mistake seen twice or more that a machine can spot | A check: a type, lint, guard test, hook or script, built per the Repeat mistakes section of `../foreman/SKILL.md` | PR in the repo the check guards |
-| A preference or judgment call for every project | `~/.claude/CLAUDE.md` | Diff, written on yes |
-| A rule for one project | That repo's `CLAUDE.md` | PR |
+| The user's personal style, in every project | `~/.claude/CLAUDE.md` | Diff, written on yes |
+| A fact about one repo that every session there needs | That repo's `CLAUDE.md`. Keep it lean | PR |
 | How foreman runs in one project: step map, sizing, proof, always-pause | That repo's `.claude/foreman.md`, from `../foreman/references/project-file-template.md` | PR |
-| A plugin skill that misfired | That skill, through foreman's Authoring a skill recipe | PR in the plugin's repo |
+| How foreman works in every project: a recipe, a skill, a principle | The autofactory plugin, through foreman's Authoring a skill recipe | PR in the plugin's repo |
 | A stale or wrong memory | The memory file | Diff, written on yes |
 
 Prefer a check over a written rule. Write a rule only for a judgment call no check can make.
