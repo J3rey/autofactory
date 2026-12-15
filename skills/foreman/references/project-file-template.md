@@ -52,6 +52,13 @@ Comment markers the `no-comments` skill leaves alone, and what each is for.
 
 - `limit:` a known limit, and when to fix it.
 
+## Release
+
+The project's own steps for the Release recipe, run in order at the pinned commit. Mark steps that run after the production push.
+
+- Before: check production has every env var the release needs.
+- After the push: close issues whose fix shipped.
+
 **Gitignore.** Foreman keeps per-run state in `.claude/foreman/`. Add this line to the project's `.gitignore`:
 
 ```

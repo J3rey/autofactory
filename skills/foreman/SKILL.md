@@ -148,13 +148,14 @@ Comments follow the same rule as the reply. Write them clean as you go. Keep a c
 
 ## Project file
 
-At task start, read `<repo>/.claude/foreman.md` if it exists. Its sections are `## Step map`, `## Sizing`, `## Proof`, `## Always pause`, `## Reproduce`, and `## Comments`. The template is `references/project-file-template.md`.
+At task start, read `<repo>/.claude/foreman.md` if it exists. Its sections are `## Step map`, `## Sizing`, `## Proof`, `## Always pause`, `## Reproduce`, `## Comments`, and `## Release`. The template is `references/project-file-template.md`.
 
 - Step map entries override the plugin skill for that step.
 - A project may map `Shape` to its own interviewing skill. If the mapped skill isn't installed, fall back to the bundled **shape** skill.
 - Always pause adds to the plugin list in Autonomy.
 - Sizing, Proof, and Reproduce feed the recipes.
 - Comments lists the comment markers the **no-comments** skill must leave alone.
+- Release lists the project's own steps before and after the production push, for the Release recipe.
 - If the session already sits in a worktree on a branch with no commits beyond the integration branch, that is the isolated branch. Skip the "start isolated work" step. When landing deletes the worktree the session stands in, `cd` to the main checkout first.
 - When the Step map has `land` or `PR body`, every playbook's closing "Opening a PR" step uses them: branch from the project's integration branch, write the body with the `PR body` entry, and hand off to `land`.
 
@@ -206,6 +207,7 @@ A large or cross-cutting effort (a migration across many call sites, an ambitiou
 - **Eval.** Testing how a skill, structure, or prompt change affects agent behavior before promoting it.
 - **Autonomous run.** A long task to drive to completion without stopping ("run until done", "/loop until X").
 - **Merge batch.** Landing a batch of finished PRs that someone else wrote: work out which are stacked, dependent or independent, check each one, and land the passing ones on the integration branch one at a time, in order ("merge these 12 PRs", "land Sam's open PRs into the integration branch"). File: `playbooks/merge-batch.md`.
+- **Release.** Promoting the integration branch to production ("release dev to main", "ship dev to prod", "promote dev"). A swarm verifies the exact commit before the owner says push. File: `playbooks/release.md`.
 - **Session pickup.** Resuming or taking over a prior agent's in-flight work from a transcript or pushed branch.
 - **Pause safely.** Suspending in-flight work cleanly so it can be resumed, on an explicit pause, going offline, a session restart, or imminent context compaction. The complement to Session pickup.
 - **Multi-phase or multi-PR plan.** Work that spans phases or stacked PRs. File: `playbooks/multi-phase-plan.md`.
