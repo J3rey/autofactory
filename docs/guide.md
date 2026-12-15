@@ -108,7 +108,8 @@ flowchart TD
     F -- "Yes" --> G["Make a mock, you pick one"]
     F -- "No" --> H
     G --> H["Architect: one design sketch"]
-    H --> HP{"Big feature?<br/>(a written spec, or 3+ tasks)"}
+    H --> TC["Throughput checkpoint:<br/>what must run first, what can run in parallel,<br/>what shares files"]
+    TC --> HP{"Big feature?<br/>(a written spec, or 3+ tasks)"}
     HP -- "Yes" --> PL["Plan: the sketch written as tasks,<br/>each with its files, test first yes or no,<br/>and its done check"]
     HP -- "No" --> I
     PL --> I["Build task by task"]
@@ -120,7 +121,10 @@ flowchart TD
     L -- "Still open after 5 rounds" --> P2["Pause: ask you"]
     L -- "No" --> N{"More tasks?"}
     N -- "Yes" --> I
-    N -- "No" --> O["Prove it works on the real thing<br/>(built from a mock: image-diff every screen against it)"]
+    N -- "No" --> NB{"Big change?<br/>(per your project's Sizing)"}
+    NB -- "Yes" --> NC["no-comments: check the comments<br/>the change adds or edits"]
+    NB -- "No" --> O
+    NC --> O["Prove it works on the real thing<br/>(built from a mock: image-diff every screen against it)"]
     O --> BR["Blast radius: what could this<br/>break somewhere else?"]
     BR -- "Real risk found" --> I
     BR -- "Clear" --> Q{"Big change?<br/>(per your project's Sizing)"}
